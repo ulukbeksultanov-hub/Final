@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Volleyball Team</title>
+</head>
+<body>
+<p style="text-align:right"><a th:href="@{/ui/teams}">Admin Panel</a></p>
+
+<div th:if="${team != null}">
+    <h1 th:text="${team.name}">Team</h1>
+    <p>
+        City: <span th:text="${team.city}">City</span><br>
+        Coach: <span th:text="${team.coach}">Coach</span><br>
+        Status: <span th:text="${team.status}">Active</span>
+    </p>
+</div>
+<p th:if="${team == null}">No team data yet.</p>
+
+<h2>Roster</h2>
+<table border="1" cellpadding="8" cellspacing="0">
+    <thead>
+    <tr><th>#</th><th>Name</th><th>Position</th></tr>
+    </thead>
+    <tbody>
+    <tr th:each="p : ${players}">
+        <td th:text="${p.shirtNumber}">1</td>
+        <td th:text="${p.name}">Name</td>
+        <td th:text="${p.position}">Position</td>
+    </tr>
+    </tbody>
+</table>
+
+<h2>Matches</h2>
+<table border="1" cellpadding="8" cellspacing="0">
+    <thead>
+    <tr><th>Date</th><th>Opponent</th><th>Venue</th></tr>
+    </thead>
+    <tbody>
+    <tr th:each="m : ${matches}">
+        <td th:text="${#temporals.format(m.matchDate, 'dd.MM.yyyy HH:mm')}">01.01.2027 18:00</td>
+        <td th:text="${m.opponent}">Opponent</td>
+        <td th:text="${m.venueName}">Venue</td>
+    </tr>
+    </tbody>
+</table>
+
+<h2>Training schedule</h2>
+<table border="1" cellpadding="8" cellspacing="0">
+    <thead>
+    <tr><th>Date</th><th>Venue</th><th>Players</th></tr>
+    </thead>
+    <tbody>
+    <tr th:each="t : ${trainings}">
+        <td th:text="${#temporals.format(t.trainingDate, 'dd.MM.yyyy HH:mm')}">01.01.2027 10:00</td>
+        <td th:text="${t.venueName}">Venue</td>
+        <td th:text="${#strings.listJoin(t.playerNames, ', ')}">Players</td>
+    </tr>
+    </tbody>
+</table>
+</body>
+</html>

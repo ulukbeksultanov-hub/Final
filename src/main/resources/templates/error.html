@@ -1,0 +1,13 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Error</title>
+</head>
+<body>
+<h2>Something went wrong</h2>
+<p>Status: <span th:text="${status}">500</span></p>
+<p th:text="${message}">Message</p>
+<p><a th:href="@{/}">Home</a> | <a th:href="@{/ui/teams}">Admin Panel</a></p>
+</body>
+</html>

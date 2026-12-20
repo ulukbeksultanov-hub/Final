@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Volleyball Teams</title>
+</head>
+<body>
+<h2>Volleyball Teams</h2>
+
+<p>
+    <a th:href="@{/ui/players}">Players</a> |
+    <a th:href="@{/ui/venues}">Venues</a> |
+    <a th:href="@{/ui/matches}">Matches</a> |
+    <a th:href="@{/ui/trainings}">Trainings</a> |
+    <a th:href="@{/}">Customer site</a>
+</p>
+
+<table border="1" cellpadding="8" cellspacing="0">
+    <thead>
+    <tr>
+        <th>ID</th>
+        <th>Name</th>
+        <th>City</th>
+        <th>Coach</th>
+        <th>Players</th>
+        <th>Status</th>
+    </tr>
+    </thead>
+    <tbody>
+    <tr th:each="t : ${teams}">
+        <td th:text="${t.id}">1</td>
+        <td th:text="${t.name}">Team</td>
+        <td th:text="${t.city}">City</td>
+        <td th:text="${t.coach}">Coach</td>
+        <td th:text="${t.playersCount}">12</td>
+        <td th:text="${t.status}">Active</td>
+    </tr>
+    </tbody>
+</table>
+</body>
+</html>

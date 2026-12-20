@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Edit Training</title>
+</head>
+<body>
+<h2>Edit Training</h2>
+
+<form th:action="@{/ui/trainings/update/{id}(id=${training.id})}" th:object="${training}" method="post">
+    <input type="hidden" th:field="*{id}" />
+    <p>
+        <label for="trainingDate">Date and time:</label><br>
+        <input type="datetime-local" id="trainingDate" th:field="*{trainingDate}" required />
+    </p>
+    <p>
+        <label for="venueId">Venue:</label><br>
+        <select id="venueId" th:field="*{venueId}" required>
+            <option th:each="v : ${venues}" th:value="${v.id}" th:text="${v.name}">Venue</option>
+        </select>
+    </p>
+    <p>
+        Players:<br>
+        <span th:each="p : ${players}">
+            <input type="checkbox" th:field="*{playerIds}" th:value="${p.id}" />
+            <label th:for="${#ids.prev('playerIds')}" th:text="${p.name}">Player</label><br>
+        </span>
+    </p>
+    <button type="submit">Update Training</button><br>
+    <a th:href="@{/ui/trainings}">Cancel</a>
+</form>
+</body>
+</html>

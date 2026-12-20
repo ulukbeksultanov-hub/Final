@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Add New Match</title>
+</head>
+<body>
+<h2>Add New Match</h2>
+
+<form th:action="@{/ui/matches/save}" th:object="${match}" method="post">
+    <p>
+        <label for="matchDate">Date and time:</label><br>
+        <input type="datetime-local" id="matchDate" th:field="*{matchDate}" required />
+    </p>
+    <p>
+        <label for="opponent">Opponent:</label><br>
+        <input type="text" id="opponent" th:field="*{opponent}" required />
+    </p>
+    <p>
+        <label for="venueId">Venue:</label><br>
+        <select id="venueId" th:field="*{venueId}" required>
+            <option th:each="v : ${venues}" th:value="${v.id}" th:text="${v.name}">Venue</option>
+        </select>
+    </p>
+    <button type="submit">Save Match</button><br>
+    <a th:href="@{/ui/matches}">Cancel</a>
+</form>
+</body>
+</html>

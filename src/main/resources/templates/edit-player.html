@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Edit Player</title>
+</head>
+<body>
+<h2>Edit Player</h2>
+
+<form th:action="@{/ui/players/update/{id}(id=${player.id})}" th:object="${player}" method="post">
+    <input type="hidden" th:field="*{id}" />
+    <p>
+        <label for="name">Name:</label><br>
+        <input type="text" id="name" th:field="*{name}" required />
+    </p>
+    <p>
+        <label for="shirtNumber">Shirt number:</label><br>
+        <input type="number" id="shirtNumber" th:field="*{shirtNumber}" min="1" max="99" required />
+    </p>
+    <p>
+        <label for="position">Position:</label><br>
+        <input type="text" id="position" th:field="*{position}" required />
+    </p>
+    <p>
+        <label for="teamId">Team:</label><br>
+        <select id="teamId" th:field="*{teamId}" required>
+            <option th:each="t : ${teams}" th:value="${t.id}" th:text="${t.name}">Team</option>
+        </select>
+    </p>
+    <button type="submit">Update Player</button><br>
+    <a th:href="@{/ui/players}">Cancel</a>
+</form>
+</body>
+</html>

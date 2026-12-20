@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Players</title>
+</head>
+<body>
+<h2>Players</h2>
+<p>
+    <a th:href="@{/ui/players/new}">Add New Player</a> |
+    <a th:href="@{/ui/teams}">Back to Team</a>
+</p>
+<table border="1" cellpadding="8" cellspacing="0">
+    <thead>
+    <tr>
+        <th>ID</th>
+        <th>Name</th>
+        <th>Number</th>
+        <th>Position</th>
+        <th>Team ID</th>
+        <th>Actions</th>
+    </tr>
+    </thead>
+    <tbody>
+    <tr th:each="p : ${players}">
+        <td th:text="${p.id}">1</td>
+        <td th:text="${p.name}">Name</td>
+        <td th:text="${p.shirtNumber}">1</td>
+        <td th:text="${p.position}">Position</td>
+        <td th:text="${p.teamId}">1</td>
+        <td>
+            <a th:href="@{/ui/players/edit/{id}(id=${p.id})}">Edit</a>
+            <a th:href="@{/ui/players/delete/{id}(id=${p.id})}"
+               onclick="return confirm('Are you sure you want to delete this player?')">Delete</a>
+        </td>
+    </tr>
+    </tbody>
+</table>
+</body>
+</html>
