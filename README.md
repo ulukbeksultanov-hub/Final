@@ -106,7 +106,7 @@ Tables: `volleyball_team`, `player`, `venue`, `training`, `player_training`, `ma
 
 ## Repository
 
-https://github.com/YOUR_LOGIN/YOUR_REPOSITORY
+(https://github.com/ulukbeksultanov-hub/Final)
 
 ## Author
 
